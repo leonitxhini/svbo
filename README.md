@@ -1,36 +1,154 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SVBO Kfz-Sachverständige Website
 
-## Getting Started
+Moderne, hochperformante Website für SVBO Kfz-Sachverständige mit Next.js 14+, TypeScript, TailwindCSS und shadcn/ui.
 
-First, run the development server:
+## Features
 
+- ✅ Modernes, responsives Design (mobile-first)
+- ✅ SEO-optimiert (Metadata, JSON-LD, Sitemap, robots.txt)
+- ✅ Conversion-fokussiert (mehrere CTAs, Kontaktformular)
+- ✅ Accessibility (semantische HTML, ARIA-Labels)
+- ✅ Performance-optimiert (Next.js Image, lazy loading)
+- ✅ TypeScript für Type Safety
+- ✅ Wiederverwendbare Komponenten
+
+## Tech Stack
+
+- **Framework**: Next.js 14+ (App Router)
+- **Sprache**: TypeScript
+- **Styling**: TailwindCSS v4
+- **UI Components**: shadcn/ui
+- **Icons**: lucide-react
+- **Forms**: react-hook-form + zod
+- **SEO**: next-seo, JSON-LD Schema
+
+## Setup
+
+### Voraussetzungen
+
+- Node.js 18+ und npm
+
+### Installation
+
+1. Abhängigkeiten installieren:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Entwicklungsserver starten:
+```bash
+npm run dev
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Im Browser öffnen: [http://localhost:3000](http://localhost:3000)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Build für Production
 
-## Learn More
+```bash
+npm run build
+npm start
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Projektstruktur
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+├── app/                    # Next.js App Router Seiten
+│   ├── api/               # API Routes
+│   ├── leistungen/        # Leistungsseiten
+│   ├── standorte/         # Standortseiten
+│   └── ...
+├── components/            # React Komponenten
+│   ├── layout/           # Header, Footer
+│   ├── ui/               # UI Komponenten (shadcn)
+│   ├── forms/            # Formulare
+│   └── seo/              # SEO Komponenten
+├── content/               # Content-Datenstrukturen
+│   ├── services.ts       # Service-Definitionen
+│   └── locations.ts      # Standort-Daten
+└── lib/                  # Utilities
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Umgebungsvariablen
 
-## Deploy on Vercel
+Erstellen Sie eine `.env.local` Datei (siehe `.env.example`):
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```env
+# Optional: Für E-Mail-Versand
+# RESEND_API_KEY=your_key
+# CONTACT_EMAIL=info@svbo-kfz.de
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+# Optional: Google Maps
+# NEXT_PUBLIC_GOOGLE_MAPS_API_KEY=your_key
+```
+
+## Kontaktformular
+
+Das Kontaktformular sendet aktuell Daten an `/api/contact`. 
+
+**Optionen für E-Mail-Versand:**
+1. **Resend** (empfohlen): Einfach zu integrieren
+2. **SendGrid**: Professionelle E-Mail-API
+3. **Nodemailer + SMTP**: Klassische Lösung
+4. **Formspree**: Externer Service
+
+Siehe `app/api/contact/route.ts` für die Implementierung.
+
+## Deployment
+
+### Vercel (empfohlen)
+
+1. Projekt zu GitHub pushen
+2. In Vercel importieren
+3. Automatisches Deployment
+
+### Andere Plattformen
+
+Das Projekt kann auf jeder Node.js-Plattform deployed werden (z.B. Railway, Render, DigitalOcean).
+
+## SEO
+
+- ✅ Meta Tags (Title, Description, OpenGraph)
+- ✅ JSON-LD Schema (Organization, LocalBusiness)
+- ✅ Sitemap.xml (automatisch generiert)
+- ✅ robots.txt
+- ✅ Semantisches HTML
+
+## Performance
+
+- ✅ Next.js Image Optimization
+- ✅ Code Splitting
+- ✅ Lazy Loading
+- ✅ Optimierte Fonts (Geist)
+
+## Accessibility
+
+- ✅ Semantische HTML-Elemente
+- ✅ ARIA-Labels wo nötig
+- ✅ Keyboard Navigation
+- ✅ Focus States
+- ✅ Kontrast-konforme Farben
+
+## Anpassungen
+
+### Farben ändern
+
+Bearbeiten Sie `app/globals.css` - die CSS-Variablen für Primary, Accent, etc.
+
+### Content anpassen
+
+- Services: `content/services.ts`
+- Standorte: `content/locations.ts`
+- Texte: Direkt in den Seiten-Komponenten
+
+### Neue Seiten hinzufügen
+
+1. Neue Datei in `app/[route]/page.tsx` erstellen
+2. Route automatisch verfügbar unter `/route`
+
+## Support
+
+Bei Fragen oder Problemen kontaktieren Sie uns.
+
+## Lizenz
+
+Proprietär - Alle Rechte vorbehalten.
